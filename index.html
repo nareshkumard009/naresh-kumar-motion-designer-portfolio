@@ -1,692 +1,641 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Naresh Kumar — Video Editor &amp; Motion Designer</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#EBE8E1" />
+<meta name="description" content="Portfolio of Naresh Kumar, a Video Editor & Motion Designer creating engaging short-form, long-form and branded video content." />
+<meta name="author" content="Naresh Kumar" />
+<title>Naresh Kumar — Video Editor &amp; Motion Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#EBE8E1;         /* warm greige */
+  --bg-2:#E4E1D8;
+  --card:#F3F1EB;
+  --ink:#1A1A17;
+  --muted:#6F6C63;
+  --muted-2:#9A978D;
+  --line:rgba(26,26,23,0.12);
+  --blue:#3B45E6;       /* royal cobalt */
+  --blue-deep:#2E39D8;
+  --lav:#C7CAF6;        /* periwinkle highlight */
+  --serif:"Newsreader",Georgia,serif;
+  --sans:"Inter",system-ui,sans-serif;
+  --mono:"JetBrains Mono",monospace;
+  --pad:clamp(20px,5vw,60px);
+  --maxw:1300px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:0.04em;text-transform:uppercase;color:var(--muted)}
+.serif{font-family:var(--serif);font-weight:400}
+.hl{background:var(--lav);padding:0 .06em;border-radius:2px}
 
+/* ---- nav ---- */
+.nav{position:sticky;top:0;z-index:50;padding-top:16px;background:linear-gradient(180deg,var(--bg) 60%,transparent)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:12px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px;letter-spacing:-0.01em;text-decoration:none}
+.logo .mk{width:20px;height:20px;border-radius:5px;background:var(--blue);display:inline-block;transform:rotate(12deg)}
+.pill-nav{display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px}
+.pill-nav a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:8px 16px;border-radius:999px;transition:color .2s,background .2s}
+.pill-nav a:hover{color:var(--ink)}
+.pill-nav a.active{background:var(--ink);color:#fff}
+.nav-cta{background:var(--blue);color:#fff;font-size:13px;font-weight:500;padding:11px 18px;border-radius:999px;text-decoration:none;display:inline-flex;gap:7px;align-items:center;transition:transform .15s,background .2s}
+.nav-cta:hover{transform:translateY(-1px);background:var(--blue-deep)}
 
-  <!-- SEO Meta Tags -->
-  <meta name="description"
-    content="Portfolio of Naresh Kumar, a Video Editor &amp; Motion Designer creating engaging short-form, long-form and branded video content." />
-  <meta name="author" content="Naresh Kumar" />
-  <meta name="keywords"
-    content="Video Editor, Motion Designer, Hyderabad, Freelance Video Editor, Reels Editor, YouTube Editor, Motion Graphics, DaVinci Resolve, Premiere Pro, After Effects" />
+/* ---- hero ---- */
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(30px,5vw,70px);position:relative;overflow:hidden;text-align:center}
+.hero .meta-row{display:flex;justify-content:space-between;margin-bottom:clamp(30px,5vw,60px)}
+.hero h1{font-family:var(--serif);font-weight:380;font-size:clamp(44px,8.6vw,124px);line-height:1.0;letter-spacing:-0.025em;font-optical-sizing:auto}
+.hero h1 em{font-style:italic;font-weight:360}
+.hero .sub{margin:26px auto 0;max-width:460px;color:var(--muted);font-size:16px;line-height:1.55}
+.hero .cta{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{font-size:14px;font-weight:500;text-decoration:none;padding:13px 24px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,background .2s;cursor:pointer;border:none}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{transform:translateY(-2px);background:var(--blue-deep)}
+.btn-ghost{color:var(--ink);border:1px solid var(--line);background:none}
+.btn-ghost:hover{border-color:var(--ink)}
+.scroll-hint{margin-top:40px;font-family:var(--mono);font-size:10px;letter-spacing:0.18em;color:var(--muted-2);text-transform:uppercase}
+/* fanned thumbnails */
+.fan{position:relative;height:150px;margin-top:10px}
+.fan .t{position:absolute;left:50%;top:0;width:150px;height:98px;border-radius:8px;border:3px solid var(--card);box-shadow:0 10px 24px -12px rgba(0,0,0,.4);background-size:cover;background-position:center;transform-origin:bottom center;overflow:hidden}
+.fan .t video{width:100%;height:100%;object-fit:cover}
+.fan .t1{background:#C64B3A;transform:translateX(-50%) rotate(-24deg) translateY(16px)}
+.fan .t2{background:#2F7D55;transform:translateX(-50%) rotate(-12deg) translateY(4px)}
+.fan .t3{background:#1E2A5A;transform:translateX(-50%) rotate(-4deg)}
+.fan .t4{background:#D9A441;transform:translateX(-50%) rotate(6deg)}
+.fan .t5{background:#6B4EC9;transform:translateX(-50%) rotate(16deg) translateY(8px)}
+.fan .t6{background:#B83C63;transform:translateX(-50%) rotate(26deg) translateY(20px)}
 
-  <!-- Open Graph / Facebook / LinkedIn -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Naresh Kumar — Video Editor &amp; Motion Designer" />
-  <meta property="og:description"
-    content="Portfolio of Naresh Kumar, a Video Editor &amp; Motion Designer creating engaging short-form, long-form and branded video content." />
-  <meta property="og:image" content="public/thumbnails/placeholder-long.svg" />
+/* ---- showreel ---- */
+.reel-sec{padding:clamp(24px,3vw,44px) 0 clamp(50px,7vw,96px)}
+.reel{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 30px 60px -30px rgba(0,0,0,.5);cursor:pointer}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.reel .bar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:18px 22px;color:rgba(255,255,255,.82);font-family:var(--mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;z-index:2;pointer-events:none;transition:opacity .3s}
+.reel .play{position:absolute;inset:0;margin:auto;width:78px;height:78px;border-radius:50%;background:var(--blue);display:grid;place-items:center;box-shadow:0 0 0 6px rgba(59,69,230,.25);z-index:2;transition:transform .2s,opacity .3s}
+.reel:hover .play{transform:scale(1.06)}
+.reel .play svg{fill:#fff;margin-left:4px}
+.reel.playing .play,.reel.playing .bar{opacity:0;pointer-events:none}
 
-  <!-- Twitter Cards -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Naresh Kumar — Video Editor &amp; Motion Designer" />
-  <meta name="twitter:description"
-    content="Portfolio of Naresh Kumar, a Video Editor &amp; Motion Designer creating engaging short-form, long-form and branded video content." />
+/* ---- process / about ---- */
+.section{padding:clamp(60px,8vw,120px) 0}
+.proc{display:grid;grid-template-columns:1.3fr 0.7fr;gap:clamp(30px,5vw,70px);align-items:start}
+.proc .head-mono{display:flex;justify-content:space-between;margin-bottom:30px}
+.proc h2{font-family:var(--serif);font-weight:370;font-size:clamp(30px,4.6vw,62px);line-height:1.08;letter-spacing:-0.02em;max-width:14ch}
+.proc h2 em{font-style:italic}
+.proc h2 .hl{background:var(--lav)}
+.svc{border-top:1px solid var(--line)}
+.svc .row{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--muted);cursor:default;transition:color .2s,padding-left .2s}
+.svc .row:hover{color:var(--ink);padding-left:6px}
+.svc .row .c{font-family:var(--mono);font-size:10px;color:var(--muted-2)}
+.svc .lbl{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted-2);margin-bottom:12px}
 
-  <!-- Favicon / Theme -->
-  <meta name="theme-color" content="#0a0b0e" />
+/* ---- selected work (blue block) ---- */
+.work{background:var(--blue);color:#fff;border-radius:clamp(18px,2.5vw,30px);margin:0 auto;max-width:var(--maxw);padding:clamp(34px,5vw,64px) clamp(22px,4vw,54px)}
+.work-outer{padding:0 var(--pad)}
+.work-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:30px}
+.work-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.6vw,48px);letter-spacing:-0.02em}
+.work-head .r{display:flex;gap:10px;align-items:center}
+.wtabs{display:flex;gap:2px;background:rgba(255,255,255,.14);border-radius:999px;padding:4px}
+.wtabs button{border:none;background:none;color:rgba(255,255,255,.8);font-family:var(--sans);font-size:12.5px;font-weight:500;padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.wtabs button.active{background:#fff;color:var(--blue)}
+.see{background:rgba(0,0,0,.35);color:#fff;font-size:12.5px;font-weight:500;padding:10px 16px;border-radius:999px;text-decoration:none;transition:background .2s}
+.see:hover{background:rgba(0,0,0,.5)}
+.warrows{display:flex;gap:6px}
+.warr{width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:20px;line-height:0;cursor:pointer;display:grid;place-items:center;transition:background .2s,opacity .2s}
+.warr:hover{background:rgba(255,255,255,.3)}
+.wgrid{width:100%}
+.wgrid.long{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.wgrid.short{display:flex;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;gap:20px;padding:4px 2px 18px;cursor:grab;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.4) rgba(255,255,255,.1)}
+.wgrid.short.is-dragging{cursor:grabbing;scroll-behavior:auto;scroll-snap-type:none}
+.wgrid.short::-webkit-scrollbar{height:6px}
+.wgrid.short::-webkit-scrollbar-track{background:rgba(255,255,255,.12);border-radius:999px}
+.wgrid.short::-webkit-scrollbar-thumb{background:rgba(255,255,255,.42);border-radius:999px}
+.wgrid.short::-webkit-scrollbar-thumb:hover{background:#fff}
+.wgrid.short .wc{flex:0 0 calc((100% - 3 * 20px) / 4);min-width:220px;scroll-snap-align:start}
+.wc{background:rgba(255,255,255,.08);border-radius:12px;overflow:hidden;transition:transform .2s}
+.wc:hover{transform:translateY(-4px)}
+.wc .ph{position:relative;display:grid;place-items:center;cursor:pointer;overflow:hidden}
+.wgrid.short .ph{aspect-ratio:9/16}
+.wgrid.long .ph{aspect-ratio:16/9}
+.wc .ph.a{background:#C64B3A}.wc .ph.b{background:#2F7D55}.wc .ph.c{background:#D9A441}.wc .ph.d{background:#1E2A5A}
+.wc .ph.e{background:#6B4EC9}.wc .ph.f{background:#B83C63}.wc .ph.g{background:#2F6D7D}.wc .ph.h{background:#B5733A}
+.wc .ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.wc .ph .dur{position:absolute;right:8px;top:8px;font-family:var(--mono);font-size:10px;background:rgba(0,0,0,.4);padding:3px 7px;border-radius:5px;color:#fff;z-index:2}
+.wc .ph .mute-ind{position:absolute;left:8px;top:8px;z-index:2;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.42);display:grid;place-items:center;transition:background .2s}
+.wc .ph .mute-ind svg{width:14px;height:14px;display:block}
+.wc .ph.sound{outline:2px solid #fff;outline-offset:-2px}
+.wc .ph.sound .mute-ind{background:var(--blue)}
+.wc .cap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 13px;font-size:13px;font-weight:500}
+.wc .cap span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wc .cap .cat{font-family:var(--mono);font-size:9.5px;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,.65);flex-shrink:0}
 
-  <!-- Google Fonts: Plus Jakarta Sans (SpaceKey Digital Design System) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap"
-    rel="stylesheet" />
+/* ---- stats ---- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:48px 10px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat b{display:block;font-family:var(--serif);font-weight:350;font-size:clamp(46px,7vw,92px);line-height:0.9;letter-spacing:-0.02em}
+.stat span{display:block;margin-top:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)}
 
-  <script>
-    // Prepare hero elements immediately so the entrance animation is distinctly visible on load
-    try {
-      document.documentElement.classList.add('hero-prep');
-    } catch (e) {}
-  </script>
+/* ---- raw final ---- */
+.rf-wrap{display:flex;gap:clamp(28px,5vw,72px);align-items:center;flex-wrap:wrap}
+.rf-copy{flex:1;min-width:260px}
+.rf-copy h2{font-family:var(--serif);font-weight:370;font-size:clamp(34px,5vw,74px);line-height:1;letter-spacing:-0.02em}
+.rf-copy h2 em{font-style:italic}
+.rf-copy .ar{color:var(--blue)}
+.rf-copy p{color:var(--muted);font-size:15px;max-width:400px;margin-top:16px;line-height:1.6}
+.rf-stage{width:min(330px,76vw);aspect-ratio:9/16;position:relative;border-radius:14px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(0,0,0,.45);background:#000;cursor:ew-resize;user-select:none;touch-action:none}
+.rf-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.rf-fin{clip-path:inset(0 0 0 50%)}
+.rf-raw-tint{position:absolute;inset:0;background:rgba(154,151,141,.28);mix-blend-mode:multiply;clip-path:inset(0 50% 0 0);pointer-events:none}
+.rf-div{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;transform:translateX(-50%);pointer-events:none;z-index:3}
+.rf-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--blue);box-shadow:0 6px 18px -6px rgba(0,0,0,.5);pointer-events:none;z-index:4}
+.rf-sound{position:absolute;right:12px;bottom:12px;z-index:6;width:46px;height:46px;border-radius:50%;border:none;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px -8px rgba(0,0,0,.7);transition:background .2s,transform .2s}
+.rf-sound:hover{background:var(--blue);transform:scale(1.07)}
+.rf-sound.on{background:var(--blue);box-shadow:0 8px 24px -6px rgba(59,69,230,.7)}
+.rf-sound svg{width:21px;height:21px;display:block}
 
-  <!-- Preload Styles & Scripts -->
-  <link rel="stylesheet" href="css/styles.css?v=2.8" />
+/* ---- contact ---- */
+.contact{padding:clamp(70px,10vw,150px) 0 56px;text-align:center}
+.contact h2{font-family:var(--serif);font-weight:370;font-size:clamp(40px,7vw,108px);line-height:1;letter-spacing:-0.03em}
+.contact h2 em{font-style:italic}
+.clist{margin-top:52px;max-width:760px;margin-left:auto;margin-right:auto;border-top:1px solid var(--line)}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);transition:padding .2s,color .2s}
+.crow:hover{padding-left:14px;padding-right:14px;color:var(--blue)}
+.crow .k{font-family:var(--mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted-2);width:110px;text-align:left;flex-shrink:0}
+.crow .v{font-size:17px;font-weight:500;flex:1;text-align:left}
+.crow .ar{color:var(--muted-2)}
+.foot{margin-top:60px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted-2)}
+
+/* ---- about ---- */
+.about-grid{display:grid;grid-template-columns:260px 1fr;gap:clamp(34px,5vw,72px);align-items:start}
+.portrait{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:var(--card);box-shadow:0 22px 48px -28px rgba(0,0,0,.5)}
+.portrait img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .5s ease,transform .6s ease}
+.portrait:hover img{filter:grayscale(0);transform:scale(1.03)}
+.portrait .pcap{position:absolute;left:14px;bottom:13px;font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.42);backdrop-filter:blur(4px);padding:6px 11px;border-radius:999px}
+.about-lead{font-family:var(--serif);font-weight:370;font-size:clamp(24px,3.1vw,42px);line-height:1.18;letter-spacing:-0.015em}
+.about-lead em{font-style:italic}
+.about-lead .hl{background:var(--lav)}
+.about-sub{margin-top:22px;color:var(--muted);font-size:15.5px;line-height:1.66;max-width:490px}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:32px}
+.spec{background:var(--card);padding:17px 20px}
+.spec dt{font-family:var(--mono);font-size:9.5px;letter-spacing:0.13em;text-transform:uppercase;color:var(--muted-2);margin-bottom:7px}
+.spec dd{font-size:15px;color:var(--ink);line-height:1.35}
+.tools{margin-top:30px}
+.tools .lbl{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted-2);margin-bottom:14px}
+.tools .trow{display:flex;gap:10px;flex-wrap:wrap}
+.tool{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px 15px;font-size:13px;color:var(--ink)}
+.tool img{width:20px;height:20px}
+
+/* ---- brands (moving marquee, big) ---- */
+.brands-sec{padding:clamp(40px,5vw,70px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.brands-sec .head .wrap{display:flex;justify-content:space-between;margin-bottom:34px}
+.marq{overflow:hidden;position:relative;padding:16px 0}
+.marq + .marq{margin-top:clamp(12px,1.6vw,22px)}
+.marq::before,.marq::after{content:"";position:absolute;top:0;bottom:0;width:clamp(40px,8vw,120px);z-index:2;pointer-events:none}
+.marq::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.marq::after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
+.marq-track{display:flex;align-items:center;gap:clamp(24px,3vw,52px);width:max-content;will-change:transform}
+.marq-1 .marq-track{animation:scroll-left 38s linear infinite}
+.marq-2 .marq-track{animation:scroll-right 38s linear infinite}
+.marq:hover .marq-track{animation-play-state:paused}
+.marq-track .brand{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.marq-track .brand .b-chip{width:clamp(64px,7vw,88px);height:clamp(64px,7vw,88px);object-fit:cover;display:block;border-radius:16px;box-shadow:0 6px 18px -8px rgba(0,0,0,.28);transition:transform .25s ease,box-shadow .25s ease}
+.marq-track .brand:hover{z-index:3}
+.marq-track .brand:hover .b-chip{transform:translateY(-5px) scale(1.04);box-shadow:0 16px 32px -10px rgba(0,0,0,.42)}
+@keyframes scroll-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes scroll-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+
+@media(max-width:860px){
+  .pill-nav{display:none}
+  .proc{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr;max-width:420px}
+  .specs{grid-template-columns:1fr}
+  .wgrid.long{grid-template-columns:1fr}
+  .wgrid.short .wc{flex:0 0 calc((100% - 14px) / 1.4);min-width:0}
+  .stats{grid-template-columns:1fr}
+  .stat{border-right:none;border-bottom:1px solid var(--line)}
+  .stat:last-child{border-bottom:none}
+  .nav-cta{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .marq-track{animation:none !important}
+}
+</style>
 </head>
-
 <body>
 
-  <!-- Deep Obsidian & Refined Warm Gold Ambient Backdrop -->
-  <div class="ambient-gradient-mesh" aria-hidden="true">
-    <div class="ambient-glow glow-top"></div>
-    <div class="ambient-glow glow-middle"></div>
-    <div class="ambient-glow glow-bottom"></div>
+<header class="nav"><div class="wrap nav-in">
+  <a class="logo" href="#top"><span class="mk"></span>naresh kumar</a>
+  <a href="#contact" class="nav-cta">Start a project ↗</a>
+</div></header>
+
+<a id="top"></a>
+<section class="hero"><div class="wrap">
+  <div class="meta-row"><span class="mono" id="clock">— Hyderabad, IN</span><span class="mono">Videos edited · 350+</span></div>
+  <h1>I edit videos<br>people <em>remember</em>.</h1>
+  <p class="sub">Video editor &amp; motion designer turning raw footage and bold ideas into captivating, high-retention stories.</p>
+  <div class="cta">
+    <a href="#contact" class="btn btn-blue">Start a project ↗</a>
+    <a href="#contact" class="btn btn-ghost">Get in touch</a>
   </div>
+  <div class="fan">
+    <span class="t t1"></span><span class="t t2"></span><span class="t t3"></span><span class="t t4"></span><span class="t t5"></span><span class="t t6"></span>
+  </div>
+  <div class="scroll-hint">Scroll to explore ↓</div>
+</div></section>
 
-  <!-- =========================================================================
-       NAVIGATION BAR
-       ========================================================================= -->
-  <header class="navbar" role="banner">
-    <div class="container nav-container">
-      <a href="#hero" class="nav-brand" aria-label="Naresh Kumar Home">
-        <span class="brand-name">Naresh Kumar</span>
-      </a>
+<!-- SHOWREEL -->
+<section class="reel-sec" id="reel"><div class="wrap">
+  <div class="reel" id="reel-player">
+    <div class="bar"><span>Showreel :: 2026 cut</span><span>01:30</span></div>
+    <video id="reel-video" preload="metadata" playsinline src="public/videos/showreel.mp4#t=0.1"></video>
+    <div class="play"><svg width="26" height="26" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
+  </div>
+</div></section>
 
-      <!-- Desktop Nav -->
-      <nav class="desktop-nav" aria-label="Primary Navigation">
-        <ul class="nav-links">
-          <li><a href="#hero" class="nav-link active">Home</a></li>
-          <li><a href="#about" class="nav-link">About</a></li>
-          <li><a href="#brands" class="nav-link">Brands</a></li>
-          <li><a href="#work" class="nav-link">Work</a></li>
-          <li><a href="#raw-final" class="nav-link">RAW <span class="nav-rf-arrow">→</span> FINAL</a></li>
-          <li><a href="#contact" class="nav-link">Contact</a></li>
-        </ul>
-      </nav>
-
-      <!-- Nav CTA / Mobile Toggle -->
-      <div class="nav-cta">
-        <a href="#contact" class="btn btn-primary btn-sm nav-btn-cta">
-          <span>Let's Talk</span>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <line x1="7" y1="17" x2="17" y2="7"></line>
-            <polyline points="7 7 17 7 17 17"></polyline>
-          </svg>
-        </a>
-        <button class="mobile-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
+<!-- ABOUT -->
+<section class="section" id="about"><div class="wrap">
+  <div class="head-mono" style="display:flex;justify-content:space-between;margin-bottom:42px"><span class="mono">01 — About</span><span class="mono">Profile</span></div>
+  <div class="about-grid">
+    <div class="portrait">
+      <img src="public/images/profile.jpg" alt="Naresh Kumar" onerror="this.src='public/images/placeholder-profile.svg'">
+      <span class="pcap">Naresh Kumar · Editor</span>
     </div>
-
-    <!-- Mobile Drawer Navigation -->
-    <div class="mobile-drawer" aria-label="Mobile Navigation">
-      <a href="#hero" class="nav-link">Home</a>
-      <a href="#about" class="nav-link">About</a>
-      <a href="#brands" class="nav-link">Brands</a>
-      <a href="#work" class="nav-link">Work</a>
-      <a href="#raw-final" class="nav-link">RAW <span class="nav-rf-arrow">→</span> FINAL</a>
-      <a href="#contact" class="nav-link">Contact</a>
-    </div>
-  </header>
-
-  <main id="main-content">
-    <!-- =======================================================================
-         1. HERO SECTION
-         ======================================================================= -->
-    <section id="hero" class="hero-section">
-      <div class="container">
-        <div class="hero-content">
-          <h1 class="hero-headline">
-            Video Editor<br />
-            <span class="text-accent-gradient">&amp; Motion Designer</span>
-          </h1>
-
-          <p class="hero-subtext">
-            Turning raw footage, high-level ideas, and bold concepts into captivating, high-retention visual stories.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#work" class="btn btn-primary">
-              <span>Explore Projects</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </a>
-            <a href="#contact" class="btn btn-secondary">
-              <span>Get in Touch</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </a>
-          </div>
+    <div class="about-copy">
+      <p class="about-lead">I'm Naresh — a video editor &amp; motion designer crafting <span class="hl"><em>engaging</em></span> visual content for brands, creators &amp; digital platforms.</p>
+      <p class="about-sub">I blend precise editing, motion design and sound to turn raw footage into stories that hold attention — from fast social cuts to cinematic long-form films.</p>
+      <dl class="specs">
+        <div class="spec"><dt>Location</dt><dd>Hyderabad, India</dd></div>
+        <div class="spec"><dt>Focus</dt><dd>Short-form &amp; long-form editing</dd></div>
+        <div class="spec"><dt>Core skills</dt><dd>Motion · Storytelling · Colour · Sound</dd></div>
+        <div class="spec"><dt>Experience</dt><dd>2+ years · 30+ brands</dd></div>
+      </dl>
+      <div class="tools">
+        <div class="lbl">Tools I use</div>
+        <div class="trow">
+          <span class="tool"><img src="public/logos/tool-aftereffects.svg" onerror="this.style.display='none'">After Effects</span>
+          <span class="tool"><img src="public/logos/tool-premiere.svg" onerror="this.style.display='none'">Premiere Pro</span>
+          <span class="tool"><img src="public/logos/tool-davinci.svg" onerror="this.style.display='none'">DaVinci Resolve</span>
+          <span class="tool"><img src="public/logos/tool-photoshop.svg" onerror="this.style.display='none'">Photoshop</span>
         </div>
-
-        <!-- Dominant Cinematic Showreel Player -->
-        <div class="showreel-wrapper">
-          <div class="showreel-frame" id="showreel-frame" role="region" aria-label="Naresh Kumar Showreel">
-            <!-- Native Showreel Video (Paused with Poster Thumbnail) -->
-            <video id="showreel-video" class="showreel-video" muted loop playsinline preload="metadata"
-              poster="public/thumbnails/showreel-poster.jpg" disablePictureInPicture disableRemotePlayback>
-              <source src="public/videos/showreel.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
-
-            <!-- Center Big Play Button Overlay (shown when paused) -->
-            <button class="showreel-big-play" id="showreel-big-play" aria-label="Play showreel">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-                <polygon points="6 4 20 12 6 20 6 4" />
-              </svg>
-            </button>
-
-            <!-- Minimal Video Controls Overlay (Play/Pause, Sound, Timeline Scroller, Fullscreen) -->
-            <div class="card-video-controls" id="showreel-controls" aria-label="Showreel Video Controls">
-              <div class="ctrl-btn-group">
-                <!-- Play / Pause -->
-                <button class="video-ctrl-btn ctrl-play" id="showreel-ctrl-play" aria-label="Play showreel"
-                  title="Play / Pause">
-                  <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"
-                    style="display: none;">
-                    <rect x="6" y="4" width="4" height="16" rx="1" />
-                    <rect x="14" y="4" width="4" height="16" rx="1" />
-                  </svg>
-                  <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"
-                    style="display: block; transform: translateX(1px);">
-                    <polygon points="6 4 20 12 6 20 6 4" />
-                  </svg>
-                </button>
-
-                <!-- Sound On / Off -->
-                <button class="video-ctrl-btn ctrl-sound" id="showreel-ctrl-sound" aria-label="Unmute showreel"
-                  title="Sound On / Off">
-                  <svg class="icon-muted" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2">
-                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" />
-                    <line x1="23" y1="9" x2="17" y2="15" />
-                    <line x1="17" y1="9" x2="23" y2="15" />
-                  </svg>
-                  <svg class="icon-unmuted" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" style="display: none;">
-                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" />
-                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-                  </svg>
-                </button>
-              </div>
-
-              <!-- Timeline Scroller -->
-              <div class="ctrl-timeline-wrap" id="showreel-timeline-wrap" title="Drag to seek" role="slider"
-                aria-label="Showreel Timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
-                <div class="timeline-track">
-                  <div class="timeline-progress" id="showreel-timeline-progress"></div>
-                  <div class="timeline-thumb" id="showreel-timeline-thumb"></div>
-                </div>
-                <span class="timeline-time">
-                  <span class="time-current" id="showreel-time-current">0:00</span>
-                  <span class="time-total" id="showreel-time-total"> / 01:30</span>
-                </span>
-              </div>
-
-              <!-- Fullscreen Toggle Button -->
-              <button class="video-ctrl-btn ctrl-fullscreen" id="showreel-ctrl-fullscreen"
-                aria-label="Fullscreen showreel" title="Fullscreen">
-                <svg class="icon-expand" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2">
-                  <polyline points="15 3 21 3 21 9" />
-                  <polyline points="9 21 3 21 3 15" />
-                  <line x1="21" y1="3" x2="14" y2="10" />
-                  <line x1="3" y1="21" x2="10" y2="14" />
-                </svg>
-                <svg class="icon-compress" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2" style="display: none;">
-                  <polyline points="4 14 10 14 10 20" />
-                  <polyline points="20 10 14 10 14 4" />
-                  <line x1="14" y1="10" x2="21" y2="3" />
-                  <line x1="10" y1="14" x2="3" y2="21" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =======================================================================
-         2. ABOUT ME SECTION
-         ======================================================================= -->
-    <section id="about" class="section-padding">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-tag">01 // Profile</div>
-          <h2 class="section-title">About Me</h2>
-        </div>
-
-        <div class="about-grid">
-          <!-- Main Introduction -->
-          <div class="about-text">
-            <p class="about-lead">
-              I’m Naresh Kumar, a Video Editor &amp; Motion Designer focused on creating engaging visual content for
-              brands, creators, and digital platforms.
-            </p>
-            <p class="about-sub">
-              My work combines video editing, motion graphics, visual storytelling, color grading, sound design, and
-              AI-assisted workflows to turn raw footage into polished, engaging content.
-            </p>
-          </div>
-
-          <!-- Profile Image (Black & White treatment, 4:5 cinematic frame) -->
-          <div class="about-visual">
-            <div class="portrait-frame">
-              <img src="public/images/profile.jpg" alt="Naresh Kumar Portrait" class="portrait-img" loading="lazy"
-                onerror="this.onerror=null; this.src='public/images/my%20profile%20photo%20.jpg';" />
-              <div class="portrait-hud">
-                <div class="hud-top">
-                  <span>FRAME // 01</span>
-                  <span>HYD-IN</span>
-                </div>
-                <div class="hud-bottom">
-                  <span>POST-PRODUCTION</span>
-                  <span>PROFILE</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 4 Information Boxes (2x2 Layout) -->
-          <div class="about-specs">
-            <div class="spec-tile">
-              <span class="spec-label"><span class="spec-dot"></span>Location</span>
-              <span class="spec-value">Hyderabad, India</span>
-            </div>
-            <div class="spec-tile">
-              <span class="spec-label"><span class="spec-dot"></span>Specialization</span>
-              <span class="spec-value">Short Form &amp; Long Form Editing</span>
-            </div>
-            <div class="spec-tile">
-              <span class="spec-label"><span class="spec-dot"></span>Core Skills</span>
-              <span class="spec-value">Motion Graphics · Storytelling<br />Color Grading · Sound Design</span>
-            </div>
-            <div class="spec-tile">
-              <span class="spec-label"><span class="spec-dot"></span>Education</span>
-              <span class="spec-value">Bachelor’s Degree in Visual Arts</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tools I Use (4 Slightly Rounded-Square Boxes) -->
-        <div class="about-tools-block" aria-label="Tools and Software">
-          <div class="tools-heading-bar">
-            <h3 class="tools-title">Tools I Use</h3>
-          </div>
-          <div class="tools-grid">
-            <!-- 1. After Effects -->
-            <div class="tool-box tool-ae">
-              <div class="tool-logo-wrap">
-                <img src="public/logos/tool-aftereffects.svg" alt="After Effects Logo" width="48" height="48"
-                  loading="lazy" />
-              </div>
-              <div class="tool-details">
-                <span class="tool-name">After Effects</span>
-              </div>
-            </div>
-
-            <!-- 2. Premiere Pro -->
-            <div class="tool-box tool-pr">
-              <div class="tool-logo-wrap">
-                <img src="public/logos/tool-premiere.svg" alt="Premiere Pro Logo" width="48" height="48"
-                  loading="lazy" />
-              </div>
-              <div class="tool-details">
-                <span class="tool-name">Premiere Pro</span>
-              </div>
-            </div>
-
-            <!-- 3. DaVinci Resolve -->
-            <div class="tool-box tool-dv">
-              <div class="tool-logo-wrap">
-                <img src="public/logos/tool-davinci.svg" alt="DaVinci Resolve Logo" width="48" height="48"
-                  loading="lazy" />
-              </div>
-              <div class="tool-details">
-                <span class="tool-name">DaVinci Resolve</span>
-              </div>
-            </div>
-
-            <!-- 4. Photoshop -->
-            <div class="tool-box tool-ps">
-              <div class="tool-logo-wrap">
-                <img src="public/logos/tool-photoshop.svg" alt="Photoshop Logo" width="48" height="48" loading="lazy" />
-              </div>
-              <div class="tool-details">
-                <span class="tool-name">Photoshop</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Credibility Statistics (Refined, 20-25% Smaller, Restrained Gold Glow) -->
-        <div class="about-stats-banner" aria-label="Key Milestones & Statistics">
-          <div class="stat-item">
-            <span class="stat-number" data-target="2" data-suffix="+">2+</span>
-            <span class="stat-label">Years Experience</span>
-          </div>
-          <div class="stat-divider" aria-hidden="true"></div>
-          <div class="stat-item">
-            <span class="stat-number" data-target="30" data-suffix="+">30+</span>
-            <span class="stat-label">Brands</span>
-          </div>
-          <div class="stat-divider" aria-hidden="true"></div>
-          <div class="stat-item">
-            <span class="stat-number" data-target="300" data-suffix="+">300+</span>
-            <span class="stat-label">Videos Edited</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =======================================================================
-         3. BRANDS I'VE WORKED WITH (LOGOS ONLY MARQUEE)
-         ======================================================================= -->
-    <section id="brands" class="brands-section">
-      <div class="container" style="text-align: center; margin-bottom: 36px;">
-        <div class="section-tag" style="justify-content: center;">02 // Trusted By</div>
-        <h2 class="section-title" style="font-size: 1.6rem; letter-spacing: 0.05em;">Brands I've Worked With</h2>
-      </div>
-
-      <div class="marquee-container" aria-label="Client Brand Logos">
-        <!-- Row 1: Leftward Scrolling -->
-        <div id="marquee-track-1" class="marquee-track marquee-track-left"></div>
-        <!-- Row 2: Rightward Scrolling -->
-        <div id="marquee-track-2" class="marquee-track marquee-track-right"></div>
-      </div>
-    </section>
-
-    <!-- =======================================================================
-         4. MY WORK SECTION (TABS & VIDEO GRID)
-         ======================================================================= -->
-    <section id="work" class="section-padding">
-      <div class="container">
-        <div class="portfolio-header">
-          <div class="section-tag">03 // Selected Projects</div>
-          <h2 class="section-title">My Work</h2>
-
-          <!-- Exact Two Categories Tabs (Smooth Sliding Segmented Switch) -->
-          <div class="portfolio-controls-row">
-            <div class="tab-group" role="tablist" aria-label="Portfolio Categories">
-              <div class="tab-pill" id="tab-pill" aria-hidden="true"></div>
-              <button id="tab-short" class="tab-btn active" role="tab" aria-selected="true"
-                aria-controls="portfolio-grid-short">
-                Short-Form
-              </button>
-              <button id="tab-long" class="tab-btn" role="tab" aria-selected="false"
-                aria-controls="portfolio-grid-long">
-                Long-Form
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Dynamic Portfolio Viewport with Smooth Sliding Dual-Panel Track & Feathered Vignettes -->
-        <div class="portfolio-carousel-wrapper" id="portfolio-carousel-wrapper">
-          <div class="portfolio-feather-overlay feather-left" id="portfolio-feather-left" aria-hidden="true"></div>
-
-          <div class="portfolio-panels-track" id="portfolio-panels-track">
-            <!-- Short-Form Panel (Horizontal single row of reels, active by default) -->
-            <div id="portfolio-grid-short" class="portfolio-grid grid-short-form portfolio-panel is-active"
-              role="tabpanel" aria-labelledby="tab-short"></div>
-
-            <!-- Long-Form Panel (2-column widescreen grid, starts hidden to the right) -->
-            <div id="portfolio-grid-long" class="portfolio-grid grid-long-form portfolio-panel is-hidden-right"
-              role="tabpanel" aria-labelledby="tab-long"></div>
-          </div>
-
-          <div class="portfolio-feather-overlay feather-right" id="portfolio-feather-right" aria-hidden="true"></div>
-        </div>
-
-        <!-- View More Action Button -->
-        <div id="portfolio-action-wrap" class="portfolio-action-wrap">
-          <button id="btn-view-more" class="btn btn-secondary btn-view-more" aria-label="View more projects">
-            <span id="view-more-text">VIEW MORE</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-              class="view-more-icon">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- =======================================================================
-         5. RAW → FINAL COMPARISON SECTION (VERTICAL 9:16 SHORT-FORM)
-         ======================================================================= -->
-    <section id="raw-final" class="section-padding raw-final-section">
-      <div class="container">
-        <div class="section-header" style="text-align: center; max-width: 800px; margin: 0 auto 20px auto;">
-          <div class="section-tag" style="justify-content: center;">04 // The Edit Process</div>
-          <h2 class="section-title">RAW <span class="rf-title-arrow">→</span> FINAL</h2>
-          <p class="section-subtext"
-            style="margin-top: 8px; color: var(--text-secondary); font-size: 1.05rem; line-height: 1.5;">
-            From raw footage to a refined visual experience.
-          </p>
-        </div>
-
-        <!-- Minimal Comparison Label Directly Above Video -->
-        <div class="rf-labels-row" aria-label="Comparison Instruction">
-          <span class="rf-label rf-label-center">SLIDE TO COMPARE</span>
-        </div>
-
-        <!-- Interactive Comparison Stage (Vertical 9:16 Short-Form) -->
-        <div class="rf-stage-wrapper">
-          <div class="rf-stage rf-stage-vertical" id="rf-stage" style="--split-pos-x: 50%;">
-            <!-- Video Window (Masked Frame with perfectly overlapped videos) -->
-            <div class="rf-video-window" id="rf-video-window">
-              <!-- RAW FOOTAGE Layer (Base Layer) -->
-              <div class="rf-layer rf-layer-raw" id="rf-layer-raw" aria-hidden="false">
-                <video id="rf-video-raw" class="rf-video rf-video-raw" muted playsinline preload="metadata"
-                  disablePictureInPicture disableRemotePlayback>
-                  <source src="public/videos/raw video.mp4" type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
-              </div>
-
-              <!-- FINAL OUTPUT Layer (Clipped Top Layer) -->
-              <div class="rf-layer rf-layer-final" id="rf-layer-final" aria-hidden="false">
-                <video id="rf-video-final" class="rf-video rf-video-final" muted playsinline preload="metadata"
-                  disablePictureInPicture disableRemotePlayback>
-                  <source src="public/videos/final output.mp4" type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
-              </div>
-            </div>
-
-            <!-- Draggable Vertical Split Line with Centered Round Handle -->
-            <div class="rf-divider rf-divider-vertical" id="rf-divider" role="slider"
-              aria-label="Comparison split position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"
-              tabindex="0">
-              <div class="rf-divider-line"></div>
-              <!-- Round handle with left-right comparison arrows -->
-              <div class="rf-handle-round" id="rf-handle-round" aria-hidden="true"
-                title="Drag left and right to compare">
-                <div class="rf-handle-stroke-ring"></div>
-                <div class="rf-handle-inner">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="8 7 3 12 8 17"></polyline>
-                    <polyline points="16 7 21 12 16 17"></polyline>
-                  </svg>
-                </div>
-              </div>
-            </div>
-
-            <!-- Sleek Interactive Controls Bar (Play/Pause, Mute/Unmute, Progress Bar) -->
-            <div class="card-video-controls rf-controls" id="rf-controls" aria-label="Comparison Video Controls">
-              <div class="ctrl-btn-group">
-                <!-- Play / Pause -->
-                <button class="video-ctrl-btn ctrl-play" id="rf-ctrl-play" aria-label="Play comparison"
-                  title="Play / Pause">
-                  <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"
-                    style="display: none;">
-                    <rect x="6" y="4" width="4" height="16" rx="1" />
-                    <rect x="14" y="4" width="4" height="16" rx="1" />
-                  </svg>
-                  <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"
-                    style="display: block; transform: translateX(1px);">
-                    <polygon points="6 4 20 12 6 20 6 4" />
-                  </svg>
-                </button>
-
-                <!-- Mute / Unmute Button -->
-                <button class="video-ctrl-btn ctrl-sound" id="rf-ctrl-sound" aria-label="Unmute comparison"
-                  title="Sound On / Off">
-                  <svg class="icon-muted" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2">
-                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" />
-                    <line x1="23" y1="9" x2="17" y2="15" />
-                    <line x1="17" y1="9" x2="23" y2="15" />
-                  </svg>
-                  <svg class="icon-unmuted" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" style="display: none;">
-                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" />
-                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-                  </svg>
-                </button>
-              </div>
-
-              <!-- Interactive Timeline Scroller / Progress Bar -->
-              <div class="ctrl-timeline-wrap rf-timeline-wrap" id="rf-timeline-wrap" title="Drag to seek" role="slider"
-                aria-label="Video Timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
-                <div class="timeline-track">
-                  <div class="timeline-progress" id="rf-timeline-progress"></div>
-                  <div class="timeline-thumb" id="rf-timeline-thumb"></div>
-                </div>
-                <span class="timeline-time">
-                  <span id="rf-time-current">0:00</span>
-                  <span id="rf-time-total" style="color: var(--text-muted);"> / 0:30</span>
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- =========================================================================
-       5. FOOTER & CONTACT (SPACEKEY DIGITAL INSPIRED)
-       ========================================================================= -->
-  <footer id="contact" class="footer" role="contentinfo">
-    <div class="container">
-      <!-- Clean Contact Section Header -->
-      <div class="section-header contact-header"
-        style="text-align: center; max-width: 600px; margin: 0 auto 36px auto;">
-        <div class="section-tag" style="justify-content: center; margin-bottom: 12px;">05 // Contact</div>
-        <h2 class="section-title">Get In Touch</h2>
-      </div>
-
-      <!-- High-Impact Direct Contact Cards -->
-      <div class="contact-cards-grid">
-        <!-- 1. Email Card -->
-        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=nareshkumard009@gmail.com" target="_blank"
-          rel="noopener noreferrer" class="direct-contact-card btn-book-me-action link-email" title="Mail via Gmail">
-          <div class="contact-card-icon icon-email">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-              <polyline points="22,6 12,13 2,6"></polyline>
-            </svg>
-          </div>
-          <div class="contact-card-info">
-            <span class="contact-card-label">Direct Email</span>
-            <span class="contact-card-val">nareshkumard009@gmail.com</span>
-          </div>
-          <div class="contact-card-arrow">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </div>
-        </a>
-
-        <!-- 2. WhatsApp Card -->
-        <a href="https://wa.me/919177421780?text=Hi%20Naresh,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect!"
-          target="_blank" rel="noopener noreferrer" class="direct-contact-card link-whatsapp" title="Chat on WhatsApp">
-          <div class="contact-card-icon icon-whatsapp">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-            </svg>
-          </div>
-          <div class="contact-card-info">
-            <span class="contact-card-label">WhatsApp</span>
-            <span class="contact-card-val">Message me</span>
-          </div>
-          <div class="contact-card-arrow">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </div>
-        </a>
-
-        <!-- 3. Direct Call Card -->
-        <a href="tel:+919177421780" class="direct-contact-card link-phone" title="Call directly">
-          <div class="contact-card-icon icon-phone">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path
-                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
-              </path>
-            </svg>
-          </div>
-          <div class="contact-card-info">
-            <span class="contact-card-label">Direct Call</span>
-            <span class="contact-card-val">+91 9177421780</span>
-          </div>
-          <div class="contact-card-arrow">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </div>
-        </a>
-
-        <!-- 4. LinkedIn Card -->
-        <a href="https://www.linkedin.com/in/naresh-kumar-b14a202a1/" target="_blank" rel="noopener noreferrer"
-          class="direct-contact-card link-linkedin" title="LinkedIn Profile">
-          <div class="contact-card-icon icon-linkedin">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-              <rect x="2" y="9" width="4" height="12"></rect>
-              <circle cx="4" cy="4" r="2"></circle>
-            </svg>
-          </div>
-          <div class="contact-card-info">
-            <span class="contact-card-label">LinkedIn</span>
-            <span class="contact-card-val">Naresh Kumar</span>
-          </div>
-          <div class="contact-card-arrow">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </div>
-        </a>
-      </div>
-
-      <div class="footer-divider"></div>
-
-      <!-- Clean Bottom Bar -->
-      <div class="footer-bottom">
-        <div class="footer-brand-info">
-          <span class="footer-brand-name">Naresh Kumar</span>
-          <span class="footer-dot-sep">·</span>
-          <span class="footer-brand-tag">Video Editor &amp; Motion Designer</span>
-        </div>
-
-        <p class="copyright">&copy; 2026 Naresh Kumar. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- =========================================================================
-       VIDEO LIGHTBOX / MODAL
-       ========================================================================= -->
-  <div id="video-modal" class="video-modal" role="dialog" aria-modal="true" aria-label="Video Player">
-    <div class="modal-dialog">
-      <button id="modal-close-btn" class="modal-close-btn modal-close-floating" aria-label="Close video player">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-      <div id="modal-media-slot" class="modal-video-container aspect-16-9">
-        <!-- Video element injected via main.js -->
       </div>
     </div>
   </div>
+</div></section>
 
-  <!-- Custom Cursor & Trailing Ring (inspired by alihossain.com) -->
-  <div id="cursor" aria-hidden="true"></div>
-  <div id="cursor-ring" aria-hidden="true"></div>
+<!-- BRANDS -->
+<section class="brands-sec" id="brands">
+  <div class="head"><div class="wrap"><span class="mono">02 — Trusted by 30+ brands</span><span class="mono">Clients</span></div></div>
+  <div class="marq marq-1"><div class="marq-track" id="marq-1"></div></div>
+  <div class="marq marq-2"><div class="marq-track" id="marq-2"></div></div>
+</section>
 
-  <!-- Config Data & Scripts -->
-  <script src="js/portfolio-data.js?v=2.8"></script>
-  <script src="js/main.js?v=2.8"></script>
+<!-- PROCESS -->
+<section class="section" id="process"><div class="wrap">
+  <div class="proc">
+    <div>
+      <div class="head-mono"><span class="mono">03 — Process</span><span class="mono">naresh :: index</span></div>
+      <h2>Every project starts as raw footage. I pull out <em>the</em> <span class="hl"><em>frames that sell</em></span>.</h2>
+    </div>
+    <div>
+      <div class="svc">
+        <div class="lbl">What I do</div>
+        <div class="row"><span>Video Editing</span><span class="c">short · long</span></div>
+        <div class="row"><span>Motion Graphics</span><span class="c">ae · 2d/3d</span></div>
+        <div class="row"><span>Colour Grading</span><span class="c">resolve</span></div>
+        <div class="row"><span>Sound Design</span><span class="c">mix · sfx</span></div>
+        <div class="row"><span>Social Reels</span><span class="c">ig · yt</span></div>
+        <div class="row"><span>Brand Films</span><span class="c">promo · ads</span></div>
+        <div class="row"><span>Storytelling</span><span class="c">script · edit</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- SELECTED WORK -->
+<div class="work-outer" id="work"><div class="work">
+  <div class="work-head">
+    <h2>Selected work, 2024—2026</h2>
+    <div class="r">
+      <div class="warrows" id="warrows"><button class="warr" data-dir="-1" aria-label="Scroll back">‹</button><button class="warr" data-dir="1" aria-label="Scroll forward">›</button></div>
+      <div class="wtabs"><button class="active" data-tab="short">Short-Form</button><button data-tab="long">Long-Form</button></div>
+    </div>
+  </div>
+  <div class="wgrid" id="wgrid"></div>
+</div></div>
+
+<!-- STATS -->
+<section class="section"><div class="wrap">
+  <div class="stats">
+    <div class="stat"><b data-count="2" data-suffix="+">0+</b><span>Years Experience</span></div>
+    <div class="stat"><b data-count="30" data-suffix="+">0+</b><span>Brands</span></div>
+    <div class="stat"><b data-count="350" data-suffix="+">0+</b><span>Videos Edited</span></div>
+  </div>
+</div></section>
+
+<!-- RAW → FINAL -->
+<section class="section" style="padding-top:0"><div class="wrap">
+  <div class="rf-wrap">
+    <div class="rf-copy">
+      <div class="mono" style="margin-bottom:18px">04 — The edit process</div>
+      <h2>Raw <span class="ar">→</span> <em>Final</em></h2>
+      <p>From flat, raw camera footage to a refined, graded cinematic master. Drag the slider to reveal the transformation — sound follows the slider.</p>
+    </div>
+    <div class="rf-stage" id="rf-stage">
+      <video id="rf-raw" muted loop playsinline preload="metadata" src="public/videos/raw video.mp4"></video>
+      <video id="rf-fin" class="rf-fin" muted loop playsinline preload="metadata" src="public/videos/final output.mp4"></video>
+      <div class="rf-raw-tint" id="rf-tint"></div>
+      <div class="rf-div" id="rf-div"></div>
+      <div class="rf-handle" id="rf-handle"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/></svg></div>
+      <button class="rf-sound" id="rf-play" aria-label="Toggle sound"></button>
+    </div>
+  </div>
+</div></section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact"><div class="wrap">
+  <div class="mono" style="margin-bottom:22px">05 — Contact</div>
+  <h2>Let's make something<br><em>worth</em> watching.</h2>
+  <div class="clist">
+    <a class="crow" href="mailto:nareshkumard009@gmail.com"><span class="k">Email</span><span class="v">nareshkumard009@gmail.com</span><span class="ar">↗</span></a>
+    <a class="crow" href="https://wa.me/919177421780?text=Hi%20Naresh,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect!" target="_blank" rel="noopener"><span class="k">WhatsApp</span><span class="v">+91 91774 21780</span><span class="ar">↗</span></a>
+    <a class="crow" href="https://www.linkedin.com/in/naresh-kumar-b14a202a1/" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">Naresh Kumar</span><span class="ar">↗</span></a>
+    <a class="crow" href="https://www.behance.net/nareshkumar01" target="_blank" rel="noopener"><span class="k">Behance</span><span class="v">nareshkumar01</span><span class="ar">↗</span></a>
+  </div>
+  <div class="foot"><span>© 2026 Naresh Kumar</span><span>Video Editor &amp; Motion Designer — Hyderabad, IN</span></div>
+</div></section>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- data ---------- */
+  var shorts = [
+    {t:"Choose Your Character", c:"Reel",   d:"0:30", src:"public/videos/short-01.mp4"},
+    {t:"Product Launch Teaser", c:"Promo",  d:"0:25", src:"public/videos/short-02.mp4"},
+    {t:"High-Retention Short",  c:"Shorts", d:"0:45", src:"public/videos/short-03.mp4"},
+    {t:"Editorial Fashion Reel",c:"Social", d:"0:20", src:"public/videos/short-04.mp4"},
+    {t:"Tech SaaS Motion Promo",c:"Brand",  d:"0:35", src:"public/videos/short-05.mp4"},
+    {t:"Fitness Lifestyle Reel", c:"Social",d:"0:30", src:"public/videos/short-06.mp4"},
+    {t:"Cinematic Travel Montage",c:"Travel",d:"0:25",src:"public/videos/short-07.mp4"},
+    {t:"Streetwear Drop",       c:"Promo",  d:"0:30", src:"public/videos/short-08.mp4"}
+  ];
+  var longs = [
+    {t:"The Creative Mindset",   c:"Doc",      d:"14:20", src:"public/videos/long-01.mp4"},
+    {t:"Future of Spatial Tech", c:"Explainer",d:"09:45", src:"public/videos/long-02.mp4"},
+    {t:"Scaling Startups",       c:"Interview",d:"18:10", src:"public/videos/long-03.mp4"},
+    {t:"Cinematic Journey",      c:"YouTube",  d:"11:35", src:"public/videos/long-04.mp4"},
+    {t:"Studio Craft & Heritage",c:"Brand",    d:"08:45", src:"public/videos/long-05.mp4"},
+    {t:"Art of Visual Storytelling",c:"Essay", d:"16:20", src:"public/videos/long-06.mp4"}
+  ];
+  var phClasses = ["a","b","c","d","e","f","g","h"];
+
+  /* ---------- selected work: 9:16 scrolling row (short) / 16:9 grid (long) ---------- */
+  var wgrid = document.getElementById("wgrid");
+  var warrows = document.getElementById("warrows");
+  var SPK_OFF = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.8l5 6.4M20.5 8.8l-5 6.4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+  var SPK_ON  = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.6 7a7 7 0 0 1 0 10" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+  var workVideos = [];           // {v, ph, icon}
+  function muteAllWork(exceptV){
+    workVideos.forEach(function(o){
+      if(o.v === exceptV) return;
+      if(!o.v.muted){ o.v.muted = true; o.ph.classList.remove("sound"); o.icon.innerHTML = SPK_OFF; }
+    });
+  }
+  function makeCard(item, i){
+    var wc = document.createElement("div"); wc.className = "wc";
+    var ph = document.createElement("div"); ph.className = "ph " + phClasses[i % phClasses.length];
+    var dur = document.createElement("span"); dur.className = "dur"; dur.textContent = item.d;
+    var icon = document.createElement("div"); icon.className = "mute-ind"; icon.innerHTML = SPK_OFF;
+    var v = document.createElement("video");
+    v.src = item.src; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "metadata";
+    v.setAttribute("playsinline",""); v.setAttribute("muted","");
+    ph.appendChild(v); ph.appendChild(dur); ph.appendChild(icon);
+    function soundOn(){ muteAllWork(v); v.muted = false; v.volume = 1; v.play().catch(function(){}); ph.classList.add("sound"); icon.innerHTML = SPK_ON; }
+    function soundOff(){ v.muted = true; ph.classList.remove("sound"); icon.innerHTML = SPK_OFF; }
+    // hover -> this card gets volume; others go silent
+    ph.addEventListener("mouseenter", soundOn);
+    ph.addEventListener("mouseleave", soundOff);
+    // tap (touch / no-hover) toggles its own sound
+    ph.addEventListener("click", function(e){ e.preventDefault(); if(v.muted){ soundOn(); } else { soundOff(); } });
+    wc.appendChild(ph);
+    workVideos.push({v:v, ph:ph, icon:icon});
+    return wc;
+  }
+  // autoplay only the videos currently on screen; mute+pause the rest
+  var workIO = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      var v = en.target;
+      if(en.isIntersecting){ v.play().catch(function(){}); }
+      else {
+        v.pause();
+        if(!v.muted){ v.muted = true; var ph = v.parentElement; if(ph){ ph.classList.remove("sound"); var ic = ph.querySelector(".mute-ind"); if(ic) ic.innerHTML = SPK_OFF; } }
+      }
+    });
+  }, {threshold:0.4}) : null;
+  function renderWork(which){
+    var list = which === "long" ? longs : shorts;
+    if(workIO) workIO.disconnect();
+    workVideos = [];
+    wgrid.className = "wgrid " + which;
+    wgrid.innerHTML = "";
+    list.forEach(function(item, i){ wgrid.appendChild(makeCard(item, i)); });
+    warrows.style.display = which === "short" ? "flex" : "none";
+    wgrid.scrollLeft = 0;
+    if(workIO){ workVideos.forEach(function(o){ workIO.observe(o.v); }); }
+    else { workVideos.forEach(function(o){ o.v.play().catch(function(){}); }); }
+  }
+  renderWork("short");
+  document.querySelectorAll(".wtabs button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll(".wtabs button").forEach(function(b){ b.classList.remove("active"); });
+      btn.classList.add("active");
+      renderWork(btn.getAttribute("data-tab"));
+    });
+  });
+  // arrows: scroll one full view (= next/previous 4)
+  warrows.querySelectorAll(".warr").forEach(function(b){
+    b.addEventListener("click", function(){
+      var dir = parseInt(b.getAttribute("data-dir"), 10);
+      wgrid.scrollBy({ left: dir * Math.round(wgrid.clientWidth * 0.98), behavior: "smooth" });
+    });
+  });
+  // drag to scroll the short-form row
+  (function(){
+    var down = false, startX = 0, startScroll = 0, moved = false;
+    wgrid.addEventListener("pointerdown", function(e){
+      if(!wgrid.classList.contains("short")) return;
+      down = true; moved = false; startX = e.clientX; startScroll = wgrid.scrollLeft;
+      wgrid.classList.add("is-dragging");
+    });
+    wgrid.addEventListener("pointermove", function(e){
+      if(!down) return;
+      var dx = e.clientX - startX;
+      if(Math.abs(dx) > 4) moved = true;
+      wgrid.scrollLeft = startScroll - dx;
+    });
+    function up(){ if(!down) return; down = false; wgrid.classList.remove("is-dragging"); }
+    wgrid.addEventListener("pointerup", up);
+    wgrid.addEventListener("pointerleave", up);
+    wgrid.addEventListener("pointercancel", up);
+    // swallow the click that ends a drag so it doesn't trigger a card
+    wgrid.addEventListener("click", function(e){ if(moved){ e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  })();
+
+  /* ---------- showreel ---------- */
+  var reel = document.getElementById("reel-player");
+  var reelVideo = document.getElementById("reel-video");
+  reel.addEventListener("click", function(){
+    if(reelVideo.paused){ reelVideo.play().catch(function(){}); }
+    else { reelVideo.pause(); }
+  });
+  reelVideo.addEventListener("pause", function(){ reel.classList.remove("playing"); });
+  reelVideo.addEventListener("play",  function(){ reel.classList.add("playing"); });
+
+  /* ---------- hero fan: real short clips ---------- */
+  var fanTiles = document.querySelectorAll(".fan .t");
+  fanTiles.forEach(function(tile, i){
+    if(!shorts[i]) return;
+    var v = document.createElement("video");
+    v.src = shorts[i].src + "#t=0.5"; v.muted = true; v.loop = true; v.playsInline = true;
+    v.setAttribute("playsinline",""); v.setAttribute("muted","");
+    v.preload = "metadata";
+    tile.appendChild(v);
+    v.addEventListener("loadeddata", function(){ v.play().catch(function(){}); });
+  });
+
+  /* ---------- raw -> final slider (audio crossfades with the slider) ---------- */
+  var stage = document.getElementById("rf-stage");
+  var rawV = document.getElementById("rf-raw");
+  var finV = document.getElementById("rf-fin");
+  var tint = document.getElementById("rf-tint");
+  var divEl = document.getElementById("rf-div");
+  var handle = document.getElementById("rf-handle");
+  var rfPlay = document.getElementById("rf-play");
+  var dragging = false, rfSound = false, curP = 50;
+  function applyVolumes(){
+    if(!rfSound) return;
+    finV.volume = Math.max(0, Math.min(1, (100 - curP) / 100));  // more FINAL on screen -> louder
+    rawV.volume = Math.max(0, Math.min(1, curP / 100));          // more RAW on screen  -> louder
+  }
+  function setSplit(p){
+    p = Math.max(0, Math.min(100, p));
+    curP = p;
+    finV.style.clipPath = "inset(0 0 0 " + p + "%)";
+    tint.style.clipPath = "inset(0 " + (100 - p) + "% 0 0)";
+    divEl.style.left = p + "%";
+    handle.style.left = p + "%";
+    applyVolumes();
+  }
+  function rfSoundOn(){
+    if(rfSound) return;
+    rfSound = true; rawV.muted = false; finV.muted = false;
+    rawV.play().catch(function(){}); finV.play().catch(function(){});
+    applyVolumes(); rfPlay.innerHTML = SPK_ON; rfPlay.classList.add("on");
+  }
+  function rfSoundOff(){ rfSound = false; rawV.muted = true; finV.muted = true; rfPlay.innerHTML = SPK_OFF; rfPlay.classList.remove("on"); }
+  setSplit(50);
+  rfPlay.innerHTML = SPK_OFF;
+  rfPlay.addEventListener("pointerdown", function(e){ e.stopPropagation(); });
+  function moveFromEvent(e){
+    var rect = stage.getBoundingClientRect();
+    var x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+    setSplit((x / rect.width) * 100);
+  }
+  stage.addEventListener("pointerdown", function(e){ dragging = true; rfSoundOn(); moveFromEvent(e); try{ stage.setPointerCapture(e.pointerId); }catch(err){} });
+  stage.addEventListener("pointermove", function(e){ if(dragging) moveFromEvent(e); });
+  window.addEventListener("pointerup", function(){ dragging = false; });
+  rfPlay.addEventListener("click", function(){ rfSound ? rfSoundOff() : rfSoundOn(); });
+  rawV.addEventListener("seeked", function(){ if(Math.abs(finV.currentTime - rawV.currentTime) > 0.3) finV.currentTime = rawV.currentTime; });
+  // autoplay (muted) when the slider is on screen, pause when it leaves
+  if("IntersectionObserver" in window){
+    var rfIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ rawV.play().catch(function(){}); finV.play().catch(function(){}); }
+        else { rawV.pause(); finV.pause(); }
+      });
+    }, {threshold:0.3});
+    rfIO.observe(stage);
+  } else { rawV.play().catch(function(){}); finV.play().catch(function(){}); }
+
+  /* ---------- brand marquee ---------- */
+  function fillMarquee(id, nums){
+    var track = document.getElementById(id);
+    var html = "";
+    for(var pass=0; pass<2; pass++){
+      nums.forEach(function(n){
+        var nn = n < 10 ? "0" + n : "" + n;
+        html += '<span class="brand">' +
+          '<img class="b-chip" src="public/logos/chip/brand-' + nn + '.png" alt="brand ' + n + '" loading="lazy">' +
+          '</span>';
+      });
+    }
+    track.innerHTML = html;
+  }
+  fillMarquee("marq-1", [1,2,3,4,5,6,7]);
+  fillMarquee("marq-2", [8,9,10,11,12,13,14]);
+
+  /* ---------- stat counters ---------- */
+  var counted = false;
+  function runCounters(){
+    if(counted) return; counted = true;
+    document.querySelectorAll("[data-count]").forEach(function(el){
+      var target = parseInt(el.getAttribute("data-count"), 10);
+      var suffix = el.getAttribute("data-suffix") || "";
+      var start = null, dur = 1400;
+      function step(ts){
+        if(!start) start = ts;
+        var prog = Math.min((ts - start) / dur, 1);
+        el.textContent = Math.floor(prog * target) + suffix;
+        if(prog < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  var statsSec = document.querySelector(".stats");
+  if("IntersectionObserver" in window && statsSec){
+    var so = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ runCounters(); so.disconnect(); } });
+    }, {threshold:0.4});
+    so.observe(statsSec);
+  } else { runCounters(); }
+
+  /* ---------- nav active on scroll ---------- */
+  var navLinks = document.querySelectorAll(".pill-nav a");
+  var secMap = {};
+  navLinks.forEach(function(a){ var s = document.getElementById(a.getAttribute("data-sec")); if(s) secMap[a.getAttribute("data-sec")] = a; });
+  if("IntersectionObserver" in window){
+    var no = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){ a.classList.remove("active"); });
+          if(secMap[en.target.id]) secMap[en.target.id].classList.add("active");
+        }
+      });
+    }, {threshold:0.3, rootMargin:"-20% 0px -60% 0px"});
+    ["work","process","reel","contact"].forEach(function(id){ var s = document.getElementById(id); if(s) no.observe(s); });
+  }
+
+  /* ---------- local clock ---------- */
+  var clock = document.getElementById("clock");
+  function tick(){
+    try{
+      var t = new Date().toLocaleTimeString("en-GB", {hour12:false, timeZone:"Asia/Kolkata"});
+      clock.textContent = t + " — Hyderabad, IN";
+    }catch(e){ clock.textContent = "Hyderabad, IN"; }
+  }
+  tick(); setInterval(tick, 1000);
+
+})();
+</script>
 </body>
-
 </html>
